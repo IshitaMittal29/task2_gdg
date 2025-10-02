@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ishita Mittal - Portfolio Adventure</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="scanline"></div>
+
+    <main class="game-container">
+
+        <section id="level1" class="level active">
+            <div class="level-content">
+                <img src="assets/images/avatar.jpg" alt="Ishita Mittal Avatar" class="avatar">
+                <h1>Ishita Mittal</h1>
+                <p class="intro-text">
+                    Visual Storyteller & Creative Explorer.
+                    Member of the Photography and Media Club, passionate about capturing moments and crafting compelling narratives.
+                </p>
+                <div class="quick-links">
+                    <a href="https://www.linkedin.com/in/ishita-mittal-90283b335/" target="_blank" class="btn-icon">[LinkedIn]</a>
+                    <a href="https://www.instagram.com/ishitaaa_m/" target="_blank" class="btn-icon">[Instagram]</a>
+                    <a href="mailto:ishitamittal.2900@gmail.com" class="btn-icon">[Email]</a>
+                </div>
+                <div class="puzzle-prompt">
+                    <p>Next Level: Projects</p>
+                    <div id="puzzle1-container">
+                        <p class="instruction-text">Focus the image with the slider to continue.</p>
+                        <div class="focus-puzzle">
+                            <div class="image-container">
+                                <img src="assets/images/project-preview.jpg" id="focus-image" alt="Blurry Project Preview">
+                            </div>
+                            <input type="range" min="0" max="100" value="0" class="slider" id="focus-slider">
+                            <button id="view-projects-btn" class="btn hidden">View Projects</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="level2" class="level">
+            <div class="level-content">
+                <h2>LEVEL 2: PROJECTS</h2>
+                <p class="intro-text">A collection of moments captured and stories told.</p>
+                <div class="project-grid">
+                    <div class="project-item"><img src="assets/images/project1.jpg" alt="Project 1"><div class="project-overlay"><h3>Project Title 1</h3></div></div>
+                    <div class="project-item"><img src="assets/images/project2.jpg" alt="Project 2"><div class="project-overlay"><h3>Project Title 2</h3></div></div>
+                    <div class="project-item"><img src="assets/images/project3.jpg" alt="Project 3"><div class="project-overlay"><h3>Project Title 3</h3></div></div>
+                    <div class="project-item"><img src="assets/images/project4.jpg" alt="Project 4"><div class="project-overlay"><h3>Project Title 4</h3></div></div>
+                    <div class="project-item"><img src="assets/images/project5.jpg" alt="Project 5"><div class="project-overlay"><h3>Project Title 5</h3></div></div>
+                    <div class="project-item"><img src="assets/images/project6.jpg" alt="Project 6"><div class="project-overlay"><h3>Project Title 6
+
+                    </h3></div></div>
+                </div>
+                <div class="puzzle-prompt">
+                    <p>Next Level: Skills</p>
+                    <button id="start-puzzle2-btn" class="btn">Start Challenge</button>
+                    <div id="puzzle2-container" class="hidden">
+                        <p class="instruction-text">Match the pairs to unlock the next level.</p>
+                        <div class="memory-grid">
+                            <div class="memory-card" data-framework="project1"><img class="front-face" src="assets/images/project1.jpg" alt="Project 1"><div class="back-face">[?]</div></div>
+                            <div class="memory-card" data-framework="project1"><img class="front-face" src="assets/images/project1.jpg" alt="Project 1"><div class="back-face">[?]</div></div>
+                            <div class="memory-card" data-framework="project2"><img class="front-face" src="assets/images/project2.jpg" alt="Project 2"><div class="back-face">[?]</div></div>
+                            <div class="memory-card" data-framework="project2"><img class="front-face" src="assets/images/project2.jpg" alt="Project 2"><div class="back-face">[?]</div></div>
+                            <div class="memory-card" data-framework="project3"><img class="front-face" src="assets/images/project3.jpg" alt="Project 3"><div class="back-face">[?]</div></div>
+                            <div class="memory-card" data-framework="project3"><img class="front-face" src="assets/images/project3.jpg" alt="Project 3"><div class="back-face">[?]</div></div>
+                        </div>
+                        <button id="view-skills-btn" class="btn hidden">View Skills</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="level3" class="level">
+            <div class="level-content">
+                <h2>LEVEL 3: SKILLS</h2>
+                <p class="intro-text">My creative toolkit.</p>
+                <div class="skills-list">
+                    <div class="skill-item">
+                        <div class="skill-info"><img src="assets/icons/photo-icon.jpg" alt="Photography Icon" class="skill-icon"></div>
+                        <h3>Photography</h3>
+                        <div class="progress-bar"><div class="progress" id="photo-progress"></div></div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-info"><img src="assets/icons/design-icon.jpg" alt="Graphic Design Icon" class="skill-icon"></div>
+                        <h3>Designing</h3>
+                        <div class="progress-bar"><div class="progress" id="design-progress"></div></div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-info"><img src="assets/icons/video-icon.png" alt="Videography Icon" class="skill-icon"></div>
+                        <h3>Videography</h3>
+                        <div class="progress-bar"><div class="progress" id="video-progress"></div></div>
+                    </div>
+                </div>
+                <div class="puzzle-prompt">
+                    <p>Final Level: Contact</p>
+                    <div id="puzzle3-container">
+                        <p class="instruction-text">Drag the following skills into the bag, from strongest to weakest according to the levels given above.</p>
+                        <div class="gear-puzzle">
+                            <div id="gear-bag" class="dropzone"><span class="placeholder">[ Gear Bag ]</span></div>
+                            <div id="gear-items" class="item-source">
+                                <div class="gear-item" draggable="true" data-skill="design">[DESIGNING]</div>
+                                <div class="gear-item" draggable="true" data-skill="video">[VIDEOGRAPHY]</div>
+                                <div class="gear-item" draggable="true" data-skill="photo">[PHOTOGRAPHY]</div>
+                            </div>
+                        </div>
+                        <button id="view-contact-btn" class="btn hidden">Contact Me</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="level4" class="level">
+            <div class="level-content">
+                <h2>LEVEL 4: CONTACT</h2>
+                <p class="intro-text">Let's create something together. Reach out!</p>
+                <div class="contact-container">
+                    <div class="contact-info">
+                        <h3>Ishita Mittal</h3>
+                        <p>Email: <a href="mailto:ishitamittal.2900@gmail.com">ishitamittal.2900@gmail.com</a></p>
+                        <p>Phone: <a href="tel:+919876543210">+91 98765 43210</a></p>
+                        <div class="social-links">
+                            <a href="https://www.linkedin.com/in/ishita-mittal-90283b335/" target="_blank">[LinkedIn]</a>
+                            <a href="https://www.instagram.com/ishitamittal2900/" target="_blank">[Instagram]</a>
+                            <a href="https://github.com/ishitamittal2900" target="_blank">[GitHub]</a>
+                        </div>
+                    </div>
+                    <form class="contact-form" action="https://formspree.io/f/your_form_id" method="POST">
+                        <input type="text" name="name" placeholder="> YOUR NAME" required>
+                        <input type="email" name="email" placeholder="> YOUR EMAIL" required>
+                        <textarea name="message" rows="4" placeholder="> YOUR MESSAGE" required></textarea>
+                        <button type="submit" class="btn">> SEND MESSAGE</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+    </main>
+    
+    <script src="js/main.js"></script>
+    
+</body>
+</html>

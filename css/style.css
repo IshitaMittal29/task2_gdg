@@ -1,0 +1,451 @@
+
+:root {
+    --primary-glow: #00ff9d;   
+    --secondary-glow: #00e5ff;  
+    --background-color: #0d0d1a;
+    --text-color: #e0e0e0;
+    --font-family: 'Press Start 2P', cursive;
+}
+
+body {
+    background-color: var(--background-color);
+    color: var(--text-color);
+    font-family: var(--font-family);
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    text-transform: uppercase;
+}
+
+/* --- CRT Scanline Effect --- */
+body::after {
+    content: " ";
+    display: block;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: repeating-linear-gradient(0deg, rgba(0,0,0,0.3) 0px, rgba(0,0,0,0.3) 1px, transparent 1px, transparent 2px);
+    opacity: 0.5;
+    pointer-events: none;
+    z-index: 9999;
+}
+
+/* --- General H1 Styling --- */
+h1 {
+    font-size: 3rem;
+    color: var(--primary-glow);
+    text-shadow: 0 0 10px var(--primary-glow), 0 0 20px var(--primary-glow);
+}
+
+/* BACKGROUNDSSS */
+.splash-screen {
+    background-image: linear-gradient(rgba(13, 13, 26, 0.7), rgba(13, 13, 26, 0.7)), url('../assets/images/splash-background.jpeg');
+    background-size: cover;
+    background-position: center;
+}
+
+.level {
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+#level1 { background-image: linear-gradient(rgba(13, 13, 26, 0.5), rgba(13, 13, 26, 0.5)), url('../assets/images/level1-background.png'); }
+#level2 { background-image: linear-gradient(rgba(13, 13, 26, 0.5), rgba(13, 13, 26, 0.5)), url('../assets/images/level2-background.jpg'); }
+#level3 { background-image: linear-gradient(rgba(13, 13, 26, 0.5), rgba(13, 13, 26, 0.5)), url('../assets/images/level3-background.jpeg'); }
+#level4 { background-image: linear-gradient(rgba(13, 13, 26, 0.5), rgba(13, 13, 26, 0.5)), url('../assets/images/level4-background.jpg'); }
+
+/* Main Game & Level Management */
+.game-container {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.level {
+    width: 100%;
+    height: 100%;
+    display: none;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    padding: 2rem;
+    box-sizing: border-box;
+}
+.level.active { display: flex; }
+
+.level-content {
+    width: 100%;
+    max-width: 900px;
+    padding: 20px;
+    box-sizing: border-box;
+    overflow-y: auto;
+    max-height: 100%;
+}
+.level h2 {
+    color: var(--secondary-glow);
+    text-shadow: 0 0 10px var(--secondary-glow);
+    margin-bottom: 1rem;
+}
+
+
+.intro-text {
+    font-size: 1rem;
+    line-height: 1.6;
+    max-width: 600px;
+    margin: 1rem auto 2rem auto;
+}
+.btn {
+    display: inline-block;
+    padding: 15px 30px;
+    margin-top: 2rem;
+    font-family: var(--font-family);
+    font-size: 1.2rem;
+    color: var(--primary-glow);
+    background-color: transparent;
+    border: 3px solid var(--primary-glow);
+    box-shadow: 0 0 15px var(--primary-glow);
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+}
+.btn:hover {
+    background-color: var(--primary-glow);
+    color: var(--background-color);
+    box-shadow: 0 0 25px var(--primary-glow);
+}
+.hidden { display: none; }
+.instruction-text {
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+    opacity: 0.7;
+    text-transform: none;
+}
+.puzzle-prompt {
+    margin-top: 3rem;
+    border: 2px solid var(--secondary-glow);
+    padding: 1rem 2rem;
+}
+body.fade-out {
+    opacity: 0;
+    transition: opacity 0.5s ease-out;
+}
+
+/* Level 1: About Me */
+.avatar {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    border: 4px solid var(--primary-glow);
+    box-shadow: 0 0 15px var(--primary-glow);
+    margin-bottom: 1.5rem;
+}
+.quick-links {
+    margin-top: 2rem;
+    display: flex;
+    gap: 1.5rem;
+    justify-content: center;
+}
+.btn-icon {
+    font-size: 1rem;
+    color: var(--primary-glow);
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+.btn-icon:hover {
+    text-shadow: 0 0 10px var(--primary-glow);
+    transform: scale(1.1);
+}
+
+/* Puzzle 1: Focus Puzzle */
+.focus-puzzle {
+    margin-top: 1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+}
+.focus-puzzle .image-container {
+    width: 300px;
+    height: 200px;
+    border: 3px solid var(--primary-glow);
+    overflow: hidden;
+}
+#focus-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: blur(10px);
+    transition: filter 0.2s ease-out;
+}
+.slider {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 300px;
+    height: 5px;
+    background: var(--primary-glow);
+    outline: none;
+    cursor: pointer;
+}
+.slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 25px;
+    height: 25px;
+    background: var(--primary-glow);
+    border: 3px solid var(--background-color);
+    box-shadow: 0 0 10px var(--primary-glow);
+}
+
+/* Level 2: Projects */
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1rem;
+    width: 100%;
+    margin-top: 2rem;
+}
+.project-item {
+    position: relative;
+    overflow: hidden;
+    border: 3px solid var(--primary-glow);
+    cursor: pointer;
+}
+.project-item img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease-in-out;
+}
+.project-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(13, 13, 26, 0.8);
+    color: var(--primary-glow);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    opacity: 0;
+    transition: opacity 0.3s ease-in-out;
+}
+.project-item:hover .project-overlay { opacity: 0; }
+.project-item:hover img { transform: scale(1.1); }
+
+/* Puzzle 2: Memory Game */
+.memory-grid {
+    width: 450px; 
+    height: 250px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); 
+    gap: 1rem;
+    margin: 1.5rem auto;
+    perspective: 1000px;
+}
+.memory-card {
+    position: relative;
+    border: 3px solid var(--primary-glow);
+    transform-style: preserve-3d;
+    transition: transform 0.5s;
+    cursor: pointer;
+}
+.memory-card.flip { transform: rotateY(180deg); }
+.front-face, .back-face {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+}
+.front-face {
+    object-fit: contain;
+    transform: rotateY(180deg);
+}
+.back-face {
+    background-color: var(--background-color);
+    color: var(--primary-glow);
+    font-size: 3rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Level 3: Skills */
+.skills-list {
+    width: 100%;
+    max-width: 800px;
+    margin-top: 2rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 2rem;
+}
+.skill-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+.skill-info { margin-bottom: 0.5rem; }
+.skill-icon {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+}
+.skill-item h3 {
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+}
+.progress-bar {
+    width: 100%;
+    height: 30px;
+    border: 3px solid var(--primary-glow);
+}
+.progress {
+    height: 100%;
+    background-color: var(--primary-glow);
+    box-shadow: 0 0 10px var(--primary-glow);
+}
+#photo-progress { width: 90%; }
+#design-progress { width: 60%; }
+#video-progress { width: 30%; }
+
+/* Puzzle 3: Drag & Drop */
+.gear-puzzle {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 2rem;
+    margin-top: 1rem;
+    width: 100%;
+}
+#gear-bag {
+    width: 300px;
+    min-height: 150px;
+    border: 3px dashed var(--secondary-glow);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    padding: 10px;
+    gap: 5px;
+}
+#gear-bag.dragover { background-color: rgba(0, 229, 255, 0.1); }
+#gear-bag .placeholder { opacity: 0.5; }
+#gear-items {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+.gear-item {
+    padding: 1rem;
+    border: 2px solid var(--primary-glow);
+    cursor: grab;
+}
+.gear-item.dragging { opacity: 0.5; }
+
+/* Level 4: Contact */
+.contact-container {
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+    justify-content: center;
+    align-items: center;
+    margin-top: 2rem;
+    width: 100%;
+}
+.contact-info, .contact-form {
+    flex: 1;
+    min-width: 300px;
+    max-width: 450px;
+    width: 100%;
+}
+.contact-info {
+    text-align: center;
+    margin-bottom: 1rem;
+}
+.contact-info a {
+    color: var(--text-color);
+    text-decoration: none;
+    transition: color 0.2s;
+}
+.contact-info a:hover { color: var(--primary-glow); }
+.social-links {
+    margin-top: 1.5rem;
+    display: flex;
+    gap: 1.5rem;
+    justify-content: center;
+}
+.social-links a {
+    font-size: 1.2rem;
+    color: var(--primary-glow);
+    transition: transform 0.2s;
+}
+.social-links a:hover { transform: scale(1.1); }
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    text-align: left;
+}
+.contact-form input, .contact-form textarea {
+    background-color: transparent;
+    border: 2px solid var(--secondary-glow);
+    padding: 1rem;
+    font-family: var(--font-family);
+    color: var(--text-color);
+    font-size: 0.9rem;
+}
+.contact-form input::placeholder, .contact-form textarea::placeholder {
+    color: var(--secondary-glow);
+    opacity: 0.7;
+}
+.contact-form button { align-self: flex-start; }
+
+/* Custom Scrollbar */
+.level-content::-webkit-scrollbar { width: 12px; }
+.level-content::-webkit-scrollbar-track { background: transparent; }
+.level-content::-webkit-scrollbar-thumb {
+    background-color: var(--primary-glow);
+    border: 3px solid var(--background-color);
+}
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+
+    
+    h1 {
+        font-size: 2rem;
+    }
+    .level h2 {
+        font-size: 1.5rem;
+    }
+
+    .level {
+        padding: 1rem;
+    }
+    .level-content {
+        padding: 20px 10px;
+    }
+  
+    .btn {
+        font-size: 1rem;
+        padding: 12px 24px;
+    }
+    .memory-grid {
+        width: 300px; 
+        height: 400px; 
+        grid-template-columns: repeat(2, 1fr); 
+    }
+    .contact-container {
+        gap: 2rem;
+    }
+}
